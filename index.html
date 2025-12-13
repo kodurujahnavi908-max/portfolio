@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Portfolio</title>
+
+  <!-- REMOVE these if style.js files do not exist -->
+  <!-- <link rel="stylesheet" href="style.css"> -->
+  <!-- <script src="script.js" defer></script> -->
+
+  <style>
+    /* ✅ YOUR CSS (moved here safely) */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+    body { line-height: 1.6; color: #333; }
+    header { background: #333; padding: 15px 50px; position: sticky; top: 0; }
+    nav { display: flex; justify-content: space-between; align-items: center; }
+    nav .logo { color: #fff; font-size: 24px; }
+    nav ul { list-style: none; display: flex; }
+    nav ul li { margin-left: 20px; }
+    nav ul li a { color: white; text-decoration: none; }
+    .hero { height: 100vh; background: #111; display: flex; align-items: center; justify-content: center; color: white; }
+    #loginOverlay { position: fixed; inset: 0; background: rgba(0,0,0,.9); display: flex; justify-content: center; align-items: center; }
+    .login-box { background: white; padding: 30px; border-radius: 10px; width: 300px; text-align: center; }
+  </style>
+</head>
+
+<body>
+
+<!-- ✅ Login Overlay INSIDE BODY -->
+<div id="loginOverlay">
+  <div class="login-box">
+    <h2>Login</h2>
+    <input type="text" id="loginUsername" placeholder="Username">
+    <input type="password" id="loginPassword" placeholder="Password">
+    <button onclick="checkLogin()">Login</button>
+    <p id="loginError" style="color:red; display:none;">Invalid username or password!</p>
+  </div>
+</div>
+
+<header>
+  <nav>
+    <h2 class="logo">My Portfolio</h2>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Hello, I'm Navya Sree</h1>
+</section>
+
+<script>
+const USERNAME = "navyasree";
+const PASSWORD = "1234";
+
+function checkLogin() {
+  const u = loginUsername.value;
+  const p = loginPassword.value;
+  if (u === USERNAME && p === PASSWORD) {
+    document.getElementById("loginOverlay").style.display = "none";
+  } else {
+    loginError.style.display = "block";
+  }
+}
+</script>
+
+</body>
+</html>
