@@ -1,0 +1,450 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portfolio</title>
+</head>
+	<!-- Login Overlay -->
+<div id="loginOverlay">
+    <div class="login-box">
+        <h2>Login</h2>
+        <input type="text" id="loginUsername" placeholder="Username">
+        <input type="password" id="loginPassword" placeholder="Password">
+        <button onclick="checkLogin()">Login</button>
+        <p id="loginError" style="color:red; display:none;">Invalid username or password!</p>
+    </div>
+</div>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <nav>
+            <h2 class="logo">My Portfolio</h2>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#achievements">Achievements</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Home Section -->
+    <section id="home" class="hero">
+    <div class="hero-text">
+        <h1>Hello, I'm <span id="username" contenteditable="true">Your Name</span></h1>
+        <p id="role" contenteditable="true">Student | Web Developer | Programmer</p>
+        <a href="#contact" class="btn">Hire Me</a>
+    </div>
+    </section>
+
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <h2>About Me</h2>
+        <div class="about-container">
+            <img src="images/me.jpg" alt="My Photo">
+            <div class="about-text">
+               <p id="aboutText" contenteditable="true">
+					I am a B.Tech student passionate about web development, design, and technology.
+					I love learning new skills and creating useful digital projects. 
+					My goal is to become a skilled developer and work on exciting real-world solutions.
+				</p>
+ 
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills">
+        <h2>My Skills</h2>
+        <div class="skills-grid">
+			<div class="skill-card" contenteditable="true">HTML</div>
+			<div class="skill-card" contenteditable="true">CSS</div>
+			<div class="skill-card" contenteditable="true">JavaScript</div>
+			<div class="skill-card" contenteditable="true">Python</div>
+			<div class="skill-card" contenteditable="true">C Programming</div>
+			<div class="skill-card" contenteditable="true">SQL</div>
+		</div>
+
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects">
+        <h2>Projects</h2>
+		<div class="project-grid">
+        <div class="project-card">
+			<h3 contenteditable="true">Portfolio Website</h3>
+				<p contenteditable="true">A responsive personal website built using HTML and CSS to showcase my skills and projects.</p>
+		</div>
+		<div class="project-card">
+			<h3 contenteditable="true">Student Expense Tracker UI</h3>
+				<p contenteditable="true">A simple user interface designed for students to track daily expenses and manage their budget.</p>
+		</div>
+		<div class="project-card">
+			<h3 contenteditable="true">Notes Organizer UI</h3>
+				<p contenteditable="true">A clean and organized layout for subjects, helping students manage notes effectively.</p>
+		</div>
+		</div>
+
+    </section>
+
+    <!-- Achievements Section -->
+    <section id="achievements" class="achievements">
+        <h2>Achievements</h2>
+        <ul>
+			<li contenteditable="true">Completed Web Development Training with Certificate</li>
+			<li contenteditable="true">Winner of Coding Contest XYZ</li>
+			<li contenteditable="true">Participated in Hackathon ABC</li>
+			<li contenteditable="true">Certified in Python Programming</li>
+		</ul>
+
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+    <h2>Contact Me</h2>
+    <p>Email: <span id="email" contenteditable="true">yourname@gmail.com</span></p>
+    <p>Phone: <span id="phone" contenteditable="true">+91 9876543210</span></p>
+    <div class="social-links">
+        <a href="https://www.linkedin.com/in/yourprofile" target="_blank" contenteditable="true">LinkedIn</a> |
+        <a href="https://github.com/yourusername" target="_blank" contenteditable="true">GitHub</a>
+    </div>
+	</section>
+
+<script>
+function saveDetails() {
+    // Home & Contact
+    localStorage.setItem("username", document.getElementById("username").innerText);
+    localStorage.setItem("role", document.getElementById("role").innerText);
+    localStorage.setItem("email", document.getElementById("email").innerText);
+    localStorage.setItem("phone", document.getElementById("phone").innerText);
+    localStorage.setItem("linkedin", document.querySelector(".social-links a:nth-child(1)").innerText);
+    localStorage.setItem("github", document.querySelector(".social-links a:nth-child(2)").innerText);
+
+    // About
+    localStorage.setItem("aboutText", document.getElementById("aboutText").innerText);
+
+    // Skills
+    let skills = document.querySelectorAll(".skills-grid .skill-card");
+    skills.forEach((skill, index) => {
+        localStorage.setItem("skill" + index, skill.innerText);
+    });
+
+    // Projects
+    let projects = document.querySelectorAll(".project-card");
+    projects.forEach((project, index) => {
+        localStorage.setItem("projectTitle" + index, project.querySelector("h3").innerText);
+        localStorage.setItem("projectDesc" + index, project.querySelector("p").innerText);
+    });
+
+    // Achievements
+    let achievements = document.querySelectorAll(".achievements ul li");
+    achievements.forEach((ach, index) => {
+        localStorage.setItem("achievement" + index, ach.innerText);
+    });
+
+    alert("Changes saved temporarily in your browser!");
+}
+
+// Load saved details on page load
+window.onload = function() {
+    // Home & Contact
+    if(localStorage.getItem("username")){
+        document.getElementById("username").innerText = localStorage.getItem("username");
+    }
+    if(localStorage.getItem("role")){
+        document.getElementById("role").innerText = localStorage.getItem("role");
+    }
+    if(localStorage.getItem("email")){
+        document.getElementById("email").innerText = localStorage.getItem("email");
+    }
+    if(localStorage.getItem("phone")){
+        document.getElementById("phone").innerText = localStorage.getItem("phone");
+    }
+    if(localStorage.getItem("linkedin")){
+        document.querySelector(".social-links a:nth-child(1)").innerText = localStorage.getItem("linkedin");
+    }
+    if(localStorage.getItem("github")){
+        document.querySelector(".social-links a:nth-child(2)").innerText = localStorage.getItem("github");
+    }
+
+    // About
+    if(localStorage.getItem("aboutText")){
+        document.getElementById("aboutText").innerText = localStorage.getItem("aboutText");
+    }
+
+    // Skills
+    let skills = document.querySelectorAll(".skills-grid .skill-card");
+    skills.forEach((skill, index) => {
+        if(localStorage.getItem("skill" + index)){
+            skill.innerText = localStorage.getItem("skill" + index);
+        }
+    });
+
+    // Projects
+    let projects = document.querySelectorAll(".project-card");
+    projects.forEach((project, index) => {
+        if(localStorage.getItem("projectTitle" + index)){
+            project.querySelector("h3").innerText = localStorage.getItem("projectTitle" + index);
+        }
+        if(localStorage.getItem("projectDesc" + index)){
+            project.querySelector("p").innerText = localStorage.getItem("projectDesc" + index);
+        }
+    });
+
+    // Achievements
+    let achievements = document.querySelectorAll(".achievements ul li");
+    achievements.forEach((ach, index) => {
+        if(localStorage.getItem("achievement" + index)){
+            ach.innerText = localStorage.getItem("achievement" + index);
+        }
+    });
+}
+// Hardcoded credentials
+const USERNAME = "navyasree";
+const PASSWORD = "1234";
+
+function checkLogin() {
+    const username = document.getElementById("loginUsername").value;
+    const password = document.getElementById("loginPassword").value;
+
+    if(username === USERNAME && password === PASSWORD){
+        // Hide login overlay
+        document.getElementById("loginOverlay").style.display = "none";
+        alert("Login successful! Welcome.");
+    } else {
+        // Show error message
+        document.getElementById("loginError").style.display = "block";
+    }
+}
+
+</script>
+</body>
+</html>
+<style>
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Body */
+body {
+    line-height: 1.6;
+    color: #333;
+}
+
+/* Navigation Bar */
+header {
+    background: #333;
+    padding: 15px 50px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+nav .logo {
+    color: #fff;
+    font-size: 24px;
+    font-weight: bold;
+}
+nav ul {
+    list-style: none;
+    display: flex;
+}
+nav ul li {
+    margin-left: 20px;
+}
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+nav ul li a:hover {
+    color: #00eaff;
+}
+
+/* Hero / Home Section */
+.hero {
+    height: 100vh;
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('images/bg.jpg') center/cover no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+}
+.hero h1 span {
+    color: #00eaff;
+}
+.hero .btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 25px;
+    background: #00eaff;
+    color: #000;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+/* About Section */
+.about {
+    padding: 60px 20px;
+    text-align: center;
+}
+.about h2 {
+    margin-bottom: 20px;
+}
+.about-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+.about-container img {
+    width: 180px;
+    border-radius: 10px;
+}
+.about-text {
+    max-width: 500px;
+    text-align: left;
+}
+
+/* Skills Section */
+.skills {
+    padding: 60px 20px;
+    text-align: center;
+    background: #f9f9f9;
+}
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 30px;
+}
+.skill-card {
+    padding: 20px;
+    background: white;
+    border-radius: 10px;
+    font-weight: bold;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+}
+
+/* Projects Section */
+.projects {
+    padding: 60px 20px;
+    text-align: center;
+}
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-top: 30px;
+}
+.project-card {
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+}
+
+/* Achievements Section */
+.achievements {
+    padding: 60px 20px;
+    text-align: center;
+    background: #f9f9f9;
+}
+.achievements ul {
+    list-style: disc;
+    padding-left: 40px;
+    margin-top: 20px;
+    text-align: left;
+    display: inline-block;
+}
+
+/* Contact Section */
+.contact {
+    padding: 60px 20px;
+    text-align: center;
+    background: #333;
+    color: white;
+}
+.contact a {
+    color: #00eaff;
+    text-decoration: none;
+}
+.contact a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .about-container,
+    .skills-grid,
+    .project-grid {
+        grid-template-columns: 1fr;
+        flex-direction: column;
+        text-align: center;
+    }
+    .about-text {
+        text-align: center;
+    }
+}
+/* Login Overlay */
+#loginOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.login-box {
+    background: #fff;
+    padding: 40px;
+    border-radius: 10px;
+    text-align: center;
+    width: 300px;
+}
+
+.login-box input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+.login-box button {
+    width: 100%;
+    padding: 10px;
+    background: #00eaff;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.login-box button:hover {
+    background: #00b8cc;
+}
+</style>
