@@ -5,34 +5,166 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Student Portfolio</title>
 
-  <!-- REMOVE these if style.js files do not exist -->
-  <!-- <link rel="stylesheet" href="style.css"> -->
-  <!-- <script src="script.js" defer></script> -->
-
   <style>
-    /* ✅ YOUR CSS (moved here safely) */
+    /* General Reset */
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
       font-family: 'Poppins', sans-serif;
     }
-    body { line-height: 1.6; color: #333; }
-    header { background: #333; padding: 15px 50px; position: sticky; top: 0; }
-    nav { display: flex; justify-content: space-between; align-items: center; }
-    nav .logo { color: #fff; font-size: 24px; }
-    nav ul { list-style: none; display: flex; }
-    nav ul li { margin-left: 20px; }
-    nav ul li a { color: white; text-decoration: none; }
-    .hero { height: 100vh; background: #111; display: flex; align-items: center; justify-content: center; color: white; }
-    #loginOverlay { position: fixed; inset: 0; background: rgba(0,0,0,.9); display: flex; justify-content: center; align-items: center; }
-    .login-box { background: white; padding: 30px; border-radius: 10px; width: 300px; text-align: center; }
+
+    body {
+      line-height: 1.6;
+      color: #333;
+    }
+
+    /* Navigation */
+    header {
+      background: #333;
+      padding: 15px 50px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav .logo {
+      color: #fff;
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+    }
+
+    nav ul li {
+      margin-left: 20px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+    }
+
+    nav ul li a:hover {
+      color: #00eaff;
+    }
+
+    /* Hero */
+    .hero {
+      height: 100vh;
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+        url('images/bg.jpg') center/cover no-repeat;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      text-align: center;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 10px 25px;
+      background: #00eaff;
+      color: #000;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: bold;
+    }
+
+    /* Sections */
+    section {
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .skills, .achievements {
+      background: #f9f9f9;
+    }
+
+    .skills-grid, .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .skill-card, .project-card {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+      font-weight: bold;
+    }
+
+    .contact {
+      background: #333;
+      color: white;
+    }
+
+    .contact a {
+      color: #00eaff;
+      text-decoration: none;
+    }
+
+    /* Login Overlay */
+    #loginOverlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.9);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .login-box {
+      background: #fff;
+      padding: 40px;
+      border-radius: 10px;
+      text-align: center;
+      width: 300px;
+    }
+
+    .login-box input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    .login-box button {
+      width: 100%;
+      padding: 10px;
+      background: #00eaff;
+      border: none;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .login-box button:hover {
+      background: #00b8cc;
+    }
   </style>
 </head>
 
 <body>
 
-<!-- ✅ Login Overlay INSIDE BODY -->
+<!-- Login Overlay -->
 <div id="loginOverlay">
   <div class="login-box">
     <h2>Login</h2>
@@ -46,26 +178,83 @@
 <header>
   <nav>
     <h2 class="logo">My Portfolio</h2>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#achievements">Achievements</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
   </nav>
 </header>
 
-<section class="hero">
-  <h1>Hello, I'm Navya Sree</h1>
+<section id="home" class="hero">
+  <div>
+    <h1>Hello, I'm Navya Sree</h1>
+    <p>Student | Web Developer | Programmer</p>
+    <a href="#contact" class="btn">Hire Me</a>
+  </div>
+</section>
+
+<section id="about">
+  <h2>About Me</h2>
+  <p>I am a B.Tech student passionate about web development and technology.</p>
+</section>
+
+<section id="skills" class="skills">
+  <h2>My Skills</h2>
+  <div class="skills-grid">
+    <div class="skill-card">HTML</div>
+    <div class="skill-card">CSS</div>
+    <div class="skill-card">JavaScript</div>
+    <div class="skill-card">Python</div>
+    <div class="skill-card">C Programming</div>
+    <div class="skill-card">SQL</div>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="project-grid">
+    <div class="project-card">Portfolio Website</div>
+    <div class="project-card">Expense Tracker UI</div>
+    <div class="project-card">Notes Organizer</div>
+  </div>
+</section>
+
+<section id="achievements" class="achievements">
+  <h2>Achievements</h2>
+  <ul>
+    <li>Web Development Certificate</li>
+    <li>Hackathon Participant</li>
+    <li>Python Certified</li>
+  </ul>
+</section>
+
+<section id="contact" class="contact">
+  <h2>Contact Me</h2>
+  <p>Email: yourname@gmail.com</p>
+  <p>Phone: +91 9876543210</p>
 </section>
 
 <script>
-const USERNAME = "navyasree";
-const PASSWORD = "1234";
+  document.body.style.overflow = "hidden";
 
-function checkLogin() {
-  const u = loginUsername.value;
-  const p = loginPassword.value;
-  if (u === USERNAME && p === PASSWORD) {
-    document.getElementById("loginOverlay").style.display = "none";
-  } else {
-    loginError.style.display = "block";
+  const USERNAME = "navyasree";
+  const PASSWORD = "1234";
+
+  function checkLogin() {
+    const u = document.getElementById("loginUsername").value;
+    const p = document.getElementById("loginPassword").value;
+
+    if (u === USERNAME && p === PASSWORD) {
+      document.getElementById("loginOverlay").style.display = "none";
+      document.body.style.overflow = "auto";
+    } else {
+      document.getElementById("loginError").style.display = "block";
+    }
   }
-}
 </script>
 
 </body>
